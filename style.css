@@ -1,4 +1,9 @@
+
 /* Basic styles used throughout the website */
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
@@ -43,6 +48,7 @@ nav a:hover {
 
 /* Main content area */
 main {
+    width: 100%;
     max-width: 1000px;
     margin: 24px auto;
     padding: 20px;
@@ -113,7 +119,6 @@ footer a {
     color: white;
 }
 
-
 /* Quiz form styling */
 #quizForm {
     background-color: #f2f2f2;
@@ -127,6 +132,7 @@ footer a {
 #quizForm input[type="text"] {
     padding: 10px;
     width: 250px;
+    max-width: 100%;
     margin-bottom: 15px;
 }
 
@@ -135,6 +141,7 @@ footer a {
     margin: 10px;
 }
 
+/* Quiz buttons */
 button {
     background-color: #222;
     color: white;
@@ -152,6 +159,7 @@ button:disabled {
     background-color: #999;
 }
 
+/* Quiz results */
 .correct {
     color: green;
 }
@@ -165,5 +173,120 @@ button:disabled {
     padding: 15px;
     background-color: #f2f2f2;
 }
+
+/* TABLET RESPONSIVE DESIGN */
+/* Applies to screens 768px wide or smaller */
+@media screen and (max-width: 768px) {
+
+    main {
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    nav {
+        padding: 8px;
+    }
+
+    nav a {
+        padding: 8px;
+        margin: 2px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+/* Applies to screens 480px wide or smaller */
+@media screen and (max-width: 480px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    header {
+        padding: 18px 10px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav {
+        padding: 10px;
+    }
+
+    /* Stack navigation links vertically */
+    nav a {
+        display: block;
+        margin: 5px 0;
+        padding: 10px;
+    }
+
+    main {
+        width: 100%;
+        margin: 10px auto;
+        padding: 12px;
+    }
+
+    /* Display cards in one column */
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Make images fit mobile screens */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Allow wide tables to scroll horizontally */
+    table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    /* Make quiz form fit the screen */
+    #quizForm {
+        padding: 12px;
+    }
+
+    #quizForm input[type="text"] {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Make buttons easier to use on phones */
+    button {
+        width: 100%;
+        margin: 5px 0;
+        padding: 12px;
+    }
+
+    #results {
+        padding: 12px;
+    }
+
+    footer {
+        padding: 15px;
+    }
 
 }
